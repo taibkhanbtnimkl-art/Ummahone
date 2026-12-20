@@ -15,7 +15,7 @@ jobs:
           PROJECT=$(find . -maxdepth 2 -name gradlew | head -1 | xargs dirname)
           cd "$PROJECT"
           chmod +x gradlew
-          sed -i 's/gradle-.*-all.zip/gradle-8.7-all.zip/' gradle/wrapper/gradle-wrapper.properties
+          sed -i 's/gradle-.*\.zip/gradle-8.7-all.zip/' gradle/wrapper/gradle-wrapper.properties
           ./gradlew bundleRelease
       - uses: actions/upload-artifact@v4
         with:
