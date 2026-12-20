@@ -15,6 +15,7 @@ jobs:
           PROJECT=$(find . -maxdepth 2 -name gradlew -printf '%h\n' | head -n 1)
           cd "$PROJECT"
           chmod +x gradlew
+          python3 -c "import pathlib, re; [p.write_text(re.sub(r'<string name=\"permission_storage_reason\">.*?</string>', '<string name=\"permission_storage_reason\">Storage permission is required.</string>', p.read_text(), flags=re.DOTALL)) for p in pathlib.Path('app/src/main/res').rglob('*.xml') if 'permission_storage_reason' in p.read_text()]"
           curl -L -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.13-all.zip
           unzip -q /tmp/gradle.zip -d /tmp
           /tmp/gradle-8.13/bin/gradle bundleRelease --no-daemon
