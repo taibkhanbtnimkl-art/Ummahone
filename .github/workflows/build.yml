@@ -12,11 +12,12 @@ jobs:
       - name: Unzip and Build
         run: |
           unzip -o *.zip
-          PROJECT=$(find . -maxdepth 2 -name gradlew | head -1 | xargs dirname)
+          PROJECT=$(find . -maxdepth 2 -name gradlew -printf '%h\n' | head -n 1)
           cd "$PROJECT"
           chmod +x gradlew
-          sed -i 's/9.9.4/8.7/g' gradle/wrapper/gradle-wrapper.properties
-          ./gradlew bundleRelease
+          curl -L -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-all.zip
+          unzip -q /tmp/gradle.zip -d /tmp
+          /tmp/gradle-8.7/bin/gradle bundleRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: UmmahOne-AAB
