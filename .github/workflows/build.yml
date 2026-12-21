@@ -12,12 +12,20 @@ jobs:
       - name: Unzip and Build
         run: |
           unzip -o *.zip
-          ls -R | head -n 100
           PROJECT=$(dirname $(find . -maxdepth 4 -name "settings.gradle*" | head -n 1))
           echo "PROJECT=$PROJECT"
           cd "$PROJECT"
-          ls -la
+          cp ../../upload.jks ./upload.jks
           python3 -c "import pathlib, re; [p.write_text(re.sub(r'<string name=\"permission_storage_reason\">.*?</string>', '<string name=\"permission_storage_reason\">Storage permission is required.</string>', p.read_text(), flags=re.DOTALL)) for p in pathlib.Path('app/src/main/res').rglob('*.xml') if 'permission_storage_reason' in p.read_text()]"
+          python3 << 'PY'
+          import pathlib
+          p = pathlib.Path('app/build.gradle')
+          t = p.read_text()
+          if 'signingConfigs' not in t:
+              t = t.replace('android {', 'android {\n    signingConfigs {\n        release {\n            storeFile file("../upload.jks")\n            storePassword "UmmahOne123"\n            keyAlias "upload"\n            keyPassword "UmmahOne123"\n        }\n    }')
+              t = t.replace('buildTypes {', 'buildTypes {\n        release {\n            signingConfig signingConfigs.release\n        }')
+              p.write_text(t)
+          PY
           curl -L -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.13-all.zip
           unzip -q /tmp/gradle.zip -d /tmp
           /tmp/gradle-8.13/bin/gradle bundleRelease --no-daemon
