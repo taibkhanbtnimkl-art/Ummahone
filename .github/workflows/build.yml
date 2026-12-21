@@ -12,7 +12,8 @@ jobs:
       - name: Unzip and Build
         run: |
           unzip -o *.zip
-          PROJECT=$(find . -maxdepth 2 -name gradlew -printf '%h\n' | head -n 1)
+          PROJECT=$(find . -name "settings.gradle*" -printf '%h\n' | head -n 1)
+          echo "PROJECT=$PROJECT"
           cd "$PROJECT"
           chmod +x gradlew
           python3 -c "import pathlib, re; [p.write_text(re.sub(r'<string name=\"permission_storage_reason\">.*?</string>', '<string name=\"permission_storage_reason\">Storage permission is required.</string>', p.read_text(), flags=re.DOTALL)) for p in pathlib.Path('app/src/main/res').rglob('*.xml') if 'permission_storage_reason' in p.read_text()]"
@@ -22,4 +23,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: UmmahOne-AAB
-          path: "**/build/outputs/bundle/release/*.aab"
+          path: "**/build/outputs/bundle/**/*.aab"
