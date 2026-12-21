@@ -12,7 +12,8 @@ jobs:
       - name: Unzip and Build
         run: |
           unzip -o *.zip
-          PROJECT=$(find . -name "settings.gradle*" -printf '%h\n' | head -n 1)
+                    ls -R | head -n 50
+          PROJECT=$(dirname $(find . -type d -name app | head -n 1))
           echo "PROJECT=$PROJECT"
           cd "$PROJECT"
           chmod +x gradlew
