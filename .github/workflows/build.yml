@@ -17,6 +17,7 @@ jobs:
           cd "$PROJECT"
           cp ../upload.jks ./upload.jks
           grep -rlE 'minSdk[A-Za-z]*[[:space:]=]+23' --include='*.gradle' --include='*.kts' --include='*.toml' . | xargs -r sed -i -E 's/(minSdk[A-Za-z]*[[:space:]=]+)23/\124/g'
+          grep -rlE 'applicationId' --include='*.gradle' --include='*.kts' . | xargs -r sed -i -E 's/applicationId[[:space:]=]+"[^"]*"/applicationId "com.ummahone.app"/g'
           python3 -c "import pathlib, re; [p.write_text(re.sub(r'<string name=\"permission_storage_reason\">.*?</string>', '<string name=\"permission_storage_reason\">Storage permission is required.</string>', p.read_text(), flags=re.DOTALL)) for p in pathlib.Path('app/src/main/res').rglob('*.xml') if 'permission_storage_reason' in p.read_text()]"
           python3 << 'PY'
           import pathlib
