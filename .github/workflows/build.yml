@@ -48,4 +48,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: UmmahOne-AAB
-          path: "**/build/outputs/bundle/**/*.aab"
+          path: |
+            **/build/outputs/bundle/**/*.aab
+            **/build/outputs/mapping/**/mapping.txt
